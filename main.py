@@ -19,10 +19,24 @@ Office rule: one spray, chest only, never neck/wrists before meetings.
 Safety: patch-test inner elbow 24 h; FCF bergamot avoids sun sensitivity; follow supplier IFRA limits; flammable, keep from flame/eyes."""
 
 
+def validate_recipe(recipe: str) -> str:
+    """Return ``recipe`` unchanged if it satisfies the kit constraints."""
+    assert recipe.strip(), "recipe must not be empty"
+    assert len(recipe) <= MAX_ENTRY_CHARS, (
+        f"recipe is {len(recipe)} chars, limit is {MAX_ENTRY_CHARS}"
+    )
+    return recipe
+
+
+def write_entry(recipe: str, output_path: Path) -> None:
+    """Write the validated recipe text to ``output_path`` as UTF-8."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(validate_recipe(recipe), encoding="utf-8")
+
+
 def main() -> None:
     output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ENTRY, encoding="utf-8")
+    write_entry(RECIPE, output_path)
 
 
 if __name__ == "__main__":

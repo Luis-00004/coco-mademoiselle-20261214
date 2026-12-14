@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Write the Coco Mademoiselle copycat perfume entry text."""
+import os
+from pathlib import Path
+
+ENTRY = """Quiet Desk (inspired by Coco Mademoiselle, not the original)
+30 g batch, 12% spray: 3.60 g oils + 26.40 g perfumer's alcohol. Weigh on a 0.01 g scale into dark glass.
+Base: patchouli 0.30, white musk 0.25, vanilla 0.12, vetiver 0.08. Heart: May rose 0.70, jasmine 0.40, lychee 0.25. Top: bergamot FCF 0.90, Sicilian orange 0.60. Add alcohol last, cap, shake 30 s.
+Macerate dark/cool 14 days, shake daily week 1. Blotter: day 1 sharp citrus is normal; day 7 rose sits over patchouli; day 14 wear one spray under your shirt — if a desk-mate can name it, rest a week more.
+Office rule: one spray, chest only, never neck/wrists before meetings.
+Safety: patch-test inner elbow 24 h; FCF bergamot avoids sun sensitivity; follow supplier IFRA limits; flammable, keep from flame/eyes."""
+
+
+def main() -> None:
+    output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(ENTRY, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
